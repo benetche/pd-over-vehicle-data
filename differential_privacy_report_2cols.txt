@@ -1,0 +1,410 @@
+================================================================================
+RELATÓRIO DE ANÁLISE DE PRIVACIDADE DIFERENCIAL
+EM DADOS DE VEÍCULOS OBD II - ANÁLISE FOCADA EM 2 COLUNAS
+================================================================================
+
+Data de Geração: 2025-11-05 19:10:38
+Dataset Analisado: archive/exp1_14drivers_14cars_dailyRoutes.csv
+Total de Registros: 60,439
+Total de Colunas: 33
+
+================================================================================
+1. INTRODUÇÃO E METODOLOGIA
+================================================================================
+
+1.1 Colunas Selecionadas para Análise
+----------------------------------------
+Foram selecionadas duas colunas para análise detalhada:
+
+1. SPEED (Altamente Sensível)
+   - Justificativa: Pode revelar padrões de condução, rotas e
+     comportamento individual do motorista
+   - Risco de privacidade: ALTO
+
+2. BAROMETRIC_PRESSURE(KPA) (Menos Sensível)
+   - Justificativa: Medida física/ambiental que varia pouco e
+     não revela diretamente comportamento individual
+   - Risco de privacidade: BAIXO-MODERADO
+
+================================================================================
+2. ANÁLISE EXPLORATÓRIA DOS DADOS ORIGINAIS
+================================================================================
+
+2.1 Análise de SPEED
+----------------------------------------
+
+Estatísticas Descritivas:
+  Média: 24.7438
+  Mediana: 14.0000
+  Desvio Padrão: 29.2937
+  Min: 0.0000
+  Max: 143.0000
+  Range: 143.0000
+  Q1 (25%): 0.0000
+  Q3 (75%): 42.0000
+  IQR: 42.0000
+  Coeficiente de Variação: 1.1839
+  Assimetria (Skewness): 1.1225
+  Curtose (Kurtosis): 0.5597
+
+  Interpretação: Distribuição positivamente assimétrica (viés à direita)
+  Distribuição com caudas normais
+
+2.2 Análise de BAROMETRIC_PRESSURE(KPA)
+----------------------------------------
+
+Estatísticas Descritivas:
+  Média: 96.4043
+  Mediana: 96.0000
+  Desvio Padrão: 2.8653
+  Min: 89.0000
+  Max: 101.0000
+  Range: 12.0000
+  Q1 (25%): 95.0000
+  Q3 (75%): 100.0000
+  IQR: 5.0000
+  Coeficiente de Variação: 0.0297
+  Assimetria (Skewness): -0.3085
+  Curtose (Kurtosis): -0.1355
+
+  Interpretação: Distribuição aproximadamente simétrica
+  Distribuição com caudas normais
+
+================================================================================
+3. RESULTADOS POR NÍVEL DE PRIVACIDADE (ε)
+================================================================================
+
+3.1 Resultados para ε = 0.1
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 5.5847
+    Mediana Original: 14.0000 → Protegida: 22.1423
+    DP Original: 29.2937 → Protegida: 2006.6664
+
+  Métricas de Qualidade:
+    MAE: 1418.3975
+    RMSE: 2006.3216
+    Correlação: 0.0222
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 77.43%
+    Variação no DP: 6750.16%
+    Perda de Correlação: 97.78%
+    Erro MAE vs Range: 991.89%
+    Erro RMSE vs Range: 1403.02%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: -0.0842
+    Curtose Original: 0.5597 → Protegida: 2.9555
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 98.2875
+    Mediana Original: 96.0000 → Protegida: 97.3805
+    DP Original: 2.8653 → Protegida: 166.7678
+
+  Métricas de Qualidade:
+    MAE: 118.9319
+    RMSE: 166.7389
+    Correlação: 0.0224
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 1.95%
+    Variação no DP: 5720.27%
+    Perda de Correlação: 97.76%
+    Erro MAE vs Range: 991.10%
+    Erro RMSE vs Range: 1389.49%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: -0.0952
+    Curtose Original: -0.1355 → Protegida: 2.5780
+
+3.2 Resultados para ε = 0.5
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 25.7611
+    Mediana Original: 14.0000 → Protegida: 26.7893
+    DP Original: 29.2937 → Protegida: 403.3272
+
+  Métricas de Qualidade:
+    MAE: 284.4974
+    RMSE: 402.1980
+    Correlação: 0.0749
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 4.11%
+    Variação no DP: 1276.84%
+    Perda de Correlação: 92.51%
+    Erro MAE vs Range: 198.95%
+    Erro RMSE vs Range: 281.26%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: -0.0052
+    Curtose Original: 0.5597 → Protegida: 2.9789
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 95.9620
+    Mediana Original: 96.0000 → Protegida: 96.0823
+    DP Original: 2.8653 → Protegida: 34.0936
+
+  Métricas de Qualidade:
+    MAE: 23.9489
+    RMSE: 33.9752
+    Correlação: 0.0843
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.46%
+    Variação no DP: 1089.88%
+    Perda de Correlação: 91.57%
+    Erro MAE vs Range: 199.57%
+    Erro RMSE vs Range: 283.13%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: -0.0375
+    Curtose Original: -0.1355 → Protegida: 2.8663
+
+3.3 Resultados para ε = 1.0
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 26.2534
+    Mediana Original: 14.0000 → Protegida: 24.7600
+    DP Original: 29.2937 → Protegida: 202.7684
+
+  Métricas de Qualidade:
+    MAE: 142.5878
+    RMSE: 200.7986
+    Correlação: 0.1393
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 6.10%
+    Variação no DP: 592.19%
+    Perda de Correlação: 86.07%
+    Erro MAE vs Range: 99.71%
+    Erro RMSE vs Range: 140.42%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: 0.0295
+    Curtose Original: 0.5597 → Protegida: 2.6594
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 96.5647
+    Mediana Original: 96.0000 → Protegida: 96.3364
+    DP Original: 2.8653 → Protegida: 17.2423
+
+  Métricas de Qualidade:
+    MAE: 11.9913
+    RMSE: 16.9814
+    Correlação: 0.1737
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.17%
+    Variação no DP: 501.77%
+    Perda de Correlação: 82.63%
+    Erro MAE vs Range: 99.93%
+    Erro RMSE vs Range: 141.51%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: -0.0527
+    Curtose Original: -0.1355 → Protegida: 2.5567
+
+3.4 Resultados para ε = 2.0
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 25.3449
+    Mediana Original: 14.0000 → Protegida: 23.2487
+    DP Original: 29.2937 → Protegida: 105.7463
+
+  Métricas de Qualidade:
+    MAE: 71.4938
+    RMSE: 101.3365
+    Correlação: 0.2860
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 2.43%
+    Variação no DP: 260.99%
+    Perda de Correlação: 71.40%
+    Erro MAE vs Range: 50.00%
+    Erro RMSE vs Range: 70.86%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: 0.0321
+    Curtose Original: 0.5597 → Protegida: 2.5605
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 96.5152
+    Mediana Original: 96.0000 → Protegida: 96.4600
+    DP Original: 2.8653 → Protegida: 9.1279
+
+  Métricas de Qualidade:
+    MAE: 6.1436
+    RMSE: 8.6974
+    Correlação: 0.3039
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.11%
+    Variação no DP: 218.57%
+    Perda de Correlação: 69.61%
+    Erro MAE vs Range: 51.20%
+    Erro RMSE vs Range: 72.48%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: 0.0163
+    Curtose Original: -0.1355 → Protegida: 2.9573
+
+3.5 Resultados para ε = 5.0
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 25.1056
+    Mediana Original: 14.0000 → Protegida: 20.8044
+    DP Original: 29.2937 → Protegida: 50.0031
+
+  Métricas de Qualidade:
+    MAE: 28.4484
+    RMSE: 40.3501
+    Correlação: 0.5907
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 1.46%
+    Variação no DP: 70.70%
+    Perda de Correlação: 40.93%
+    Erro MAE vs Range: 19.89%
+    Erro RMSE vs Range: 28.22%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: 0.2817
+    Curtose Original: 0.5597 → Protegida: 1.5442
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 96.4230
+    Mediana Original: 96.0000 → Protegida: 96.3650
+    DP Original: 2.8653 → Protegida: 4.4715
+
+  Métricas de Qualidade:
+    MAE: 2.4008
+    RMSE: 3.3971
+    Correlação: 0.6503
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.02%
+    Variação no DP: 56.06%
+    Perda de Correlação: 34.97%
+    Erro MAE vs Range: 20.01%
+    Erro RMSE vs Range: 28.31%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: -0.0217
+    Curtose Original: -0.1355 → Protegida: 0.8947
+
+3.6 Resultados para ε = 10.0
+----------------------------------------
+
+Coluna: SPEED
+  Sensibilidade (Δf): 143.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 24.7438 → Protegida: 24.6719
+    Mediana Original: 14.0000 → Protegida: 18.4787
+    DP Original: 29.2937 → Protegida: 35.6189
+
+  Métricas de Qualidade:
+    MAE: 14.2971
+    RMSE: 20.2277
+    Correlação: 0.8231
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.29%
+    Variação no DP: 21.59%
+    Perda de Correlação: 17.69%
+    Erro MAE vs Range: 10.00%
+    Erro RMSE vs Range: 14.15%
+
+  Análise de Distribuição:
+    Assimetria Original: 1.1225 → Protegida: 0.6220
+    Curtose Original: 0.5597 → Protegida: 0.5319
+
+Coluna: BAROMETRIC_PRESSURE(KPA)
+  Sensibilidade (Δf): 12.00
+
+  Estatísticas Originais vs Protegidas:
+    Média Original: 96.4043 → Protegida: 96.3944
+    Mediana Original: 96.0000 → Protegida: 96.1839
+    DP Original: 2.8653 → Protegida: 3.3419
+
+  Métricas de Qualidade:
+    MAE: 1.2060
+    RMSE: 1.6981
+    Correlação: 0.8613
+
+  Perda de Qualidade (em porcentagem):
+    Variação na Média: 0.01%
+    Variação no DP: 16.64%
+    Perda de Correlação: 13.87%
+    Erro MAE vs Range: 10.05%
+    Erro RMSE vs Range: 14.15%
+
+  Análise de Distribuição:
+    Assimetria Original: -0.3085 → Protegida: -0.1919
+    Curtose Original: -0.1355 → Protegida: 0.1137
+
+================================================================================
+4. ANÁLISE COMPARATIVA: ANTES E DEPOIS DA PRIVACIDADE DIFERENCIAL
+================================================================================
+
+4.1 Tabela Comparativa de Métricas
+----------------------------------------
+
+4.1.1 SPEED
+
+ε     | Média Orig | Média Prot | DP Orig | DP Prot | Correlação | Perda Corr (%) | Erro/Range (%)
+----------------------------------------------------------------------------------------------------
+ 0.10 |      24.74 |       5.58 |   29.29 | 2006.67 |      0.0222 |          97.78 |        991.89
+ 0.50 |      24.74 |      25.76 |   29.29 |  403.33 |      0.0749 |          92.51 |        198.95
+ 1.00 |      24.74 |      26.25 |   29.29 |  202.77 |      0.1393 |          86.07 |         99.71
+ 2.00 |      24.74 |      25.34 |   29.29 |  105.75 |      0.2860 |          71.40 |         50.00
+ 5.00 |      24.74 |      25.11 |   29.29 |   50.00 |      0.5907 |          40.93 |         19.89
+10.00 |      24.74 |      24.67 |   29.29 |   35.62 |      0.8231 |          17.69 |         10.00
+
+4.1.2 BAROMETRIC_PRESSURE(KPA)
+
+ε     | Média Orig | Média Prot | DP Orig | DP Prot | Correlação | Perda Corr (%) | Erro/Range (%)
+----------------------------------------------------------------------------------------------------
+ 0.10 |      96.40 |      98.29 |    2.87 |  166.77 |      0.0224 |          97.76 |        991.10
+ 0.50 |      96.40 |      95.96 |    2.87 |   34.09 |      0.0843 |          91.57 |        199.57
+ 1.00 |      96.40 |      96.56 |    2.87 |   17.24 |      0.1737 |          82.63 |         99.93
+ 2.00 |      96.40 |      96.52 |    2.87 |    9.13 |      0.3039 |          69.61 |         51.20
+ 5.00 |      96.40 |      96.42 |    2.87 |    4.47 |      0.6503 |          34.97 |         20.01
+10.00 |      96.40 |      96.39 |    2.87 |    3.34 |      0.8613 |          13.87 |         10.05
